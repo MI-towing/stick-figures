@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stick Figures</title>
+  <style>body{margin:0;overflow:hidden}</style>
+</head>
+<body>
+<canvas id="c" width="800" height="400"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const chars=[
+  {color:'#FF6600',x:100,dir:1,speed:2.5,s:1.1},
+  {color:'#FF0000',x:300,dir:-1,speed:1.8,s:1},
+  {color:'#0066FF',x:500,dir:1,speed:2,s:0.95},
+  {color:'#00AA00',x:650,dir:-1,speed:1.5,s:1.05},
+  {color:'#FFCC00',x:750,dir:1,speed:2.2,s:0.9}
+];
+let frame=0;
+function draw(ch){
+  const f=frame*ch.speed*0.12,swing=Math.sin(f)*14*ch.s,s=ch.s;
+  x.strokeStyle=ch.color;x.lineWidth=4*s;x.lineCap='round';
+  x.beginPath();x.arc(ch.x,300-65*s,14*s,0,Math.PI*2);x.stroke();
+  x.beginPath();x.moveTo(ch.x,300-51*s);x.lineTo(ch.x,300-18*s);x.stroke();
+  x.beginPath();x.moveTo(ch.x,300-42*s);x.lineTo(ch.x-16*s-swing,300-22*s);
+  x.moveTo(ch.x,300-42*s);x.lineTo(ch.x+16*s+swing,300-22*s);x.stroke();
+  x.beginPath();x.moveTo(ch.x,300-18*s);x.lineTo(ch.x-10*s-swing,300);
+  x.moveTo(ch.x,300-18*s);x.lineTo(ch.x+10*s+swing,300);x.stroke();
+}
+function loop(){
+  x.clearRect(0,0,800,400);frame++;
+  chars.forEach(ch=>{ch.x+=ch.speed*ch.dir;if(ch.x>770||ch.x<30)ch.dir*=-1;draw(ch);});
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>   
